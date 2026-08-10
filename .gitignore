@@ -4,3 +4,4 @@
 /.toolchain/
 *.o
 /libcubiomes.a
+tools/uhc_seedfind/

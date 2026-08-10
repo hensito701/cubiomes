@@ -42,4 +42,11 @@ add_library(cubiomes_static STATIC $<TARGET_OBJECTS:objects>)
 install(TARGETS cubiomes cubiomes_static DESTINATION lib)
 install(FILES ${HEADERS} DESTINATION include)
 
+# findbiome command line tool (getopt_long + pthreads; POSIX only)
+if (UNIX)
+	find_package(Threads)
+	add_executable(findbiome findbiome.c)
+	target_link_libraries(findbiome cubiomes_static ${CMAKE_THREAD_LIBS_INIT} m)
+endif()
+
 

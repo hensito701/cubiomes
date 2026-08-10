@@ -16,6 +16,9 @@ endif
 .PHONY : all debug release native libcubiomes clean
 
 all: release
+ifneq ($(OS),Windows_NT)
+all: findbiome
+endif
 
 debug: CFLAGS += -DDEBUG -O0 -ggdb3
 debug: libcubiomes
@@ -60,6 +63,10 @@ util.o: util.c util.h
 quadbase.o: quadbase.c quadbase.h
 	$(CC) -c $(CFLAGS) $<
 
+# findbiome command line tool (requires getopt_long + pthreads; POSIX only)
+findbiome: findbiome.c libcubiomes
+	$(CC) $(CFLAGS) $< libcubiomes.a $(LDFLAGS) -o $@
+
 clean:
-	$(RM) *.o *.a
+	$(RM) *.o *.a findbiome
 

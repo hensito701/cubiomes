@@ -304,6 +304,32 @@ int main()
 }
 ```
 
+### findbiome CLI
+
+`findbiome` is a small command-line tool for sampling and searching biomes without writing C code. It uses only the public library API, builds alongside the library, and understands the newest versions (including MC 26.2) as well as older releases.
+
+```
+$ make findbiome
+$ ./findbiome -l -m 26.2                  # list all biomes that exist in 26.2
+$ ./findbiome -s 12345 -p 0,0 -d 8        # biome at block (0, 8, 0) for a seed
+$ ./findbiome --seed-range 0,100000 -q pale_garden -a deep_dark -m 26.2
+```
+
+Run `./findbiome --help` for the full usage.
+
+### MC 26.2 support notes
+
+- The fork adds `sulfur_caves` (id 187) for Minecraft 26.2 ("Chaos Cubed") and
+  keeps `pale_garden` (id 186, since 1.21.4). Biome tables are ported from the
+  xpple/cubiomes 26.2 reverse engineering (MIT).
+- `dappled_forest` (id 188) is intentionally **not** included: it does not
+  exist in Java 26.2 (it is a 26.3-drop / Bedrock item).
+- Versions 1.21.5 .. 26.1 use the 1.21.4 (Winter Drop) biome parameterization
+  (`btree21wd`); only 26.2 uses the new `btree262` tree. Upstream cubiomes has
+  no finer-grained 1.21.5+ data, and 26.2 itself is the target of this fork.
+- `sulfur_caves` is a cave-only biome: search for it with a low `--depth`
+  (e.g. `-d 8`); surface searches (`-d 64`) will not find it.
+
 
 
 
